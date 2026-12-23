@@ -4,7 +4,8 @@ on:
     branches:
       - main
     paths:
-      - 'express-app/**'
+      - '3_01/express-app/**'
+      - '.github/workflows/3_01_express_app.yaml'
 
 jobs:
   build:
@@ -25,6 +26,6 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
         with:
-          context: ./express-app
+          context: ./3_01/express-app
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/express-app:latest
